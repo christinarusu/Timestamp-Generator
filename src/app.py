@@ -20,10 +20,6 @@ def format_timestamp(tmstp):
         "time": tmstp.strftime("%I:%M:%S %p") 
     }
 
-@app.route("/")
-def home():
-    return render_template("timetest.html") 
-
 @app.route("/timestamp", methods=["GET"])
 def get_current_timestamp():
     # Generate the current time
