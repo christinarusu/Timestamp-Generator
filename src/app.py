@@ -4,10 +4,13 @@
 from datetime import datetime
 from flask import Flask, jsonify, render_template
 from zoneinfo import ZoneInfo
+import os
 
+#Initiates Flask App
 app = Flask(__name__)
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
-# Define the timezone 
+# Defines the timezone 
 TIMEZONE = ZoneInfo("America/Los_Angeles")
 
 def format_timestamp(tmstp):
